@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCS Global - IT Solutions & Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            white-space: nowrap;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Mega Menu Styles */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        nav {
+            position: relative;
+            flex: 1;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        .mega-menu-item {
+            position: relative;
+        }
+
+        .mega-menu-item > a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .mega-menu-item > a::after {
+            content: '▼';
+            font-size: 0.65rem;
+            transition: transform 0.3s;
+            margin-left: 3px;
+        }
+
+        .mega-menu-item:hover > a::after {
+            transform: rotate(180deg);
+        }
+
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            min-width: 720px;
+            z-index: 999;
+            margin-top: 10px;
+        }
+
+        nav li.mega-menu-item:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .mega-menu-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            padding: 35px 40px;
+        }
+
+        .mega-menu-column h4 {
+            color: #667eea;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .mega-menu-column ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .mega-menu-column ul li {
+            position: static;
+        }
+
+        .mega-menu-column a {
+            color: #555;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mega-menu-column a:hover {
+            color: #667eea;
+            transform: translateX(5px);
+            opacity: 1;
+        }
+
+        .mega-menu-column a::before {
+            content: '→';
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .mega-menu-column a:hover::before {
+            opacity: 1;
+        }
+
+        .mega-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .mega-featured {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .mega-featured p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            color: white;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Company Stats */
+        .stats {
+            background: #f8f9fa;
+            padding: 60px 20px;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* IT Services Section */
+        .services {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #1a1a2e;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Process Section */
+        .process-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 80px 20px;
+        }
+
+        .process-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .process-header {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .process-header h1 {
+            font-size: 3rem;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .process-header h1 span {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .process-header p {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .highlight-text {
+            font-size: 0.95rem;
+            color: #667eea;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .highlight-text::before {
+            content: '';
+            width: 30px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .step {
+            position: relative;
+            padding-left: 80px;
+            padding-top: 15px;
+            padding-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 29px;
+            top: 70px;
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(180deg, #667eea 0%, transparent 100%);
+        }
+
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover .step-number {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .step-content h3 {
+            font-size: 1.3rem;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .step-content p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .step:hover {
+            padding-left: 85px;
+        }
+
+        .step:hover .step-content h3 {
+            color: #667eea;
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .why-choose-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .why-choose-content h2 {
+            font-size: 2.5rem;
+            color: #1a1a2e;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .why-choose-content h2 span {
+            color: #667eea;
+        }
+
+        .why-list {
+            list-style: none;
+            gap: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .why-list li {
+            display: flex;
+            gap: 15px;
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .why-list li::before {
+            content: '✓';
+            color: #667eea;
+            font-weight: 700;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            color: #1a1a2e;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .highlight-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .highlight-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Portfolio / Projects Section */
+        .portfolio {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .portfolio-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+            transition: all 0.3s;
+            color: white;
+            padding: 30px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .project-meta {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            margin-top: 10px;
+        }
+
+        /* Client Section */
+        .clients {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .clients-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .clients h2 {
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: #1a1a2e;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .client-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        /* Blog Section */
+        .blog {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .blog-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .blog-date {
+            color: #667eea;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .blog-card h3 {
+            font-size: 1.3rem;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .blog-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: gap 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .read-more:hover {
+            gap: 10px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-detail {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .contact-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .contact-detail h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .contact-detail p {
+            opacity: 0.9;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group button {
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 50px 20px 20px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #999;
+        }
+
+        /* Responsive */
+        /* Mobile Drawer Menu */
+        .drawer-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 997;
+            transition: opacity 0.3s ease;
+        }
+
+        .drawer-overlay.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .header-content {
+                justify-content: space-between;
+            }
+
+            .header-left {
+                gap: 15px;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 280px;
+                height: 100vh;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 999;
+                overflow-y: auto;
+                box-shadow: 5px 0 20px rgba(0, 0, 0, 0.2);
+            }
+
+            nav.active {
+                transform: translateX(0);
+            }
+
+            nav ul {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                list-style: none;
+                padding: 20px 0;
+            }
+
+            nav li {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            nav li:last-child {
+                border-bottom: none;
+            }
+
+            nav > ul > li > a {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 20px;
+                color: white;
+                transition: all 0.3s;
+                font-size: 1rem;
+            }
+
+            nav > ul > li > a:hover {
+                background: rgba(255, 255, 255, 0.1);
+                opacity: 1;
+                padding-left: 25px;
+            }
+
+            nav > ul > li > a::after {
+                content: '▼';
+                font-size: 0.7rem;
+                transition: transform 0.3s;
+            }
+
+            .mega-menu-item:hover > a::after {
+                transform: none;
+            }
+
+            .mega-menu {
+                position: static;
+                background: rgba(0, 0, 0, 0.2);
+                box-shadow: none;
+                opacity: 0;
+                visibility: hidden;
+                max-height: 0;
+                overflow: hidden;
+                margin: 0;
+                border-radius: 0;
+                min-width: auto;
+            }
+
+            .mega-menu-item.active .mega-menu {
+                opacity: 1;
+                visibility: visible;
+                max-height: 1000px;
+                transform: none;
+            }
+
+            .mega-menu-item.active > a::after {
+                transform: rotate(180deg);
+            }
+
+            .mega-menu-content {
+                grid-template-columns: 1fr;
+                gap: 5px;
+                padding: 10px 0;
+            }
+
+            .mega-menu-column {
+                padding: 0 20px 10px 20px;
+                background: rgba(255, 255, 255, 0.05);
+                margin: 5px 10px;
+                border-radius: 5px;
+            }
+
+            .mega-menu-column h4 {
+                color: rgba(255, 255, 255, 0.9);
+                margin-bottom: 8px;
+                font-size: 0.85rem;
+                margin-top: 8px;
+            }
+
+            .mega-menu-column ul {
+                padding: 0;
+                margin: 0;
+            }
+
+            .mega-menu-column a {
+                color: rgba(255, 255, 255, 0.8);
+                font-size: 0.85rem;
+                padding: 6px 0;
+                display: block;
+            }
+
+            .mega-menu-column a:hover {
+                color: white;
+                transform: translateX(5px);
+            }
+
+            .mega-featured {
+                grid-column: 1;
+                margin: 10px;
+                background: rgba(255, 255, 255, 0.15);
+            }
+
+            .contact-info {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .process-wrapper,
+            .why-choose-container,
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .process-header h1 {
+                font-size: 2rem;
+            }
+
+            .step {
+                padding-left: 70px;
+            }
+
+            .step-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .process-wrapper {
+                padding: 30px 20px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid,
+            .portfolio-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Drawer Overlay -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="logo">NCS Global</div>
+            </div>
+            <nav id="mainNav">
+                <ul>
+                    <!-- Services Mega Menu -->
+                    <li class="mega-menu-item">
+                        <a href="#services">Services</a>
+                        <div class="mega-menu">
+                            <div class="mega-menu-content">
+                                <div class="mega-menu-column">
+                                    <div class="mega-icon">💻</div>
+                                    <h4>Web Solutions</h4>
+                                    <ul>
+                                        <li><a href="#services">Web Development</a></li>
+                                        <li><a href="#services">E-Commerce Platforms</a></li>
+                                        <li><a href="#services">Progressive Web Apps</a></li>
+                                        <li><a href="#services">Website Design</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-menu-column">
+                                    <div class="mega-icon">📱</div>
+                                    <h4>Mobile Services</h4>
+                                    <ul>
+                                        <li><a href="#services">iOS App Development</a></li>
+                                        <li><a href="#services">Android Development</a></li>
+                                        <li><a href="#services">Cross-Platform Apps</a></li>
+                                        <li><a href="#services">App Maintenance</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-menu-column">
+                                    <div class="mega-icon">☁️</div>
+                                    <h4>Cloud & Infrastructure</h4>
+                                    <ul>
+                                        <li><a href="#services">Cloud Migration</a></li>
+                                        <li><a href="#services">AWS Solutions</a></li>
+                                        <li><a href="#services">DevOps Services</a></li>
+                                        <li><a href="#services">Infrastructure Setup</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-featured">
+                                    <strong>🎯 Enterprise Solutions</strong>
+                                    <p>Comprehensive IT solutions tailored for large-scale operations and enterprise needs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Solutions Mega Menu -->
+                    <li class="mega-menu-item">
+                        <a href="#solutions">Solutions</a>
+                        <div class="mega-menu">
+                            <div class="mega-menu-content">
+                                <div class="mega-menu-column">
+                                    <div class="mega-icon">🔒</div>
+                                    <h4>Security</h4>
+                                    <ul>
+                                        <li><a href="#solutions">Cybersecurity</a></li>
+                                        <li><a href="#solutions">Data Protection</a></li>
+                                        <li><a href="#solutions">Security Audits</a></li>
+                                        <li><a href="#solutions">Compliance Solutions</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-menu-column">
+                                    <div class="mega-icon">📊</div>
+                                    <h4>Analytics</h4>
+                                    <ul>
+                                        <li><a href="#solutions">Business Intelligence</a></li>
+                                        <li><a href="#solutions">Data Analytics</a></li>
+                                        <li><a href="#solutions">AI & Machine Learning</a></li>
+                                        <li><a href="#solutions">Predictive Analytics</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-menu-column">
+                                    <div class="mega-icon">🤖</div>
+                                    <h4>Automation</h4>
+                                    <ul>
+                                        <li><a href="#solutions">Process Automation</a></li>
+                                        <li><a href="#solutions">Workflow Optimization</a></li>
+                                        <li><a href="#solutions">RPA Solutions</a></li>
+                                        <li><a href="#solutions">System Integration</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-featured">
+                                    <strong>✨ Industry-Specific Solutions</strong>
+                                    <p>Custom solutions designed for healthcare, finance, retail, and manufacturing sectors.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Company Mega Menu -->
+                    <li class="mega-menu-item">
+                        <a href="#company">Company</a>
+                        <div class="mega-menu" style="min-width: 480px;">
+                            <div class="mega-menu-content" style="grid-template-columns: 1fr 1fr;">
+                                <div class="mega-menu-column">
+                                    <div class="mega-icon">🏢</div>
+                                    <h4>About</h4>
+                                    <ul>
+                                        <li><a href="#about">About NCS Global</a></li>
+                                        <li><a href="#">Our Story</a></li>
+                                        <li><a href="#">Team Members</a></li>
+                                        <li><a href="#">Achievements</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-menu-column">
+                                    <div class="mega-icon">📖</div>
+                                    <h4>Resources</h4>
+                                    <ul>
+                                        <li><a href="#blog">Blog</a></li>
+                                        <li><a href="#">Case Studies</a></li>
+                                        <li><a href="#">Whitepapers</a></li>
+                                        <li><a href="#">Documentation</a></li>
+                                    </ul>
+                                </div>
+                                <div class="mega-featured" style="grid-column: 1 / -1;">
+                                    <strong>👥 Careers</strong>
+                                    <p>Join our team of talented professionals. We're hiring for various positions across the globe.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="contact-info">
+                📞 <span>+1 (555) 123-4567</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Transform Your Business with Expert IT Solutions</h1>
+            <p>We deliver innovative technology solutions that drive growth, efficiency, and digital transformation</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary">Get Started</button>
+                <button class="btn btn-secondary">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Stats -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Successful Projects</p>
+            </div>
+            <div class="stat-item">
+                <h3>150+</h3>
+                <p>Happy Clients</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Expert Team Members</p>
+            </div>
+            <div class="stat-item">
+                <h3>10+</h3>
+                <p>Years of Experience</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- IT Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our IT Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3>Web Development</h3>
+                <p>Custom web applications built with cutting-edge technologies for optimal performance and user experience.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Mobile Apps</h3>
+                <p>Native and cross-platform mobile applications designed for iOS and Android platforms.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">☁️</div>
+                <h3>Cloud Solutions</h3>
+                <p>Scalable cloud infrastructure and migration services for modern businesses.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔒</div>
+                <h3>Cybersecurity</h3>
+                <p>Comprehensive security solutions to protect your data and infrastructure from threats.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔄</div>
+                <h3>DevOps & Deployment</h3>
+                <p>Automated deployment pipelines and infrastructure management for continuous improvement.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Data Analytics</h3>
+                <p>Advanced analytics and business intelligence solutions to drive data-driven decisions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section" id="process">
+        <div class="process-wrapper">
+            <div class="process-header">
+                <h1>Our <span>Process</span></h1>
+                <p>We follow a systematic and proven 7-step approach to deliver exceptional results for every project. Our methodology ensures quality, efficiency, and client satisfaction at every stage.</p>
+                <div class="highlight-text">
+                    Streamlined • Transparent • Results-Driven
+                </div>
+            </div>
+
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Discovery & Analysis</h3>
+                        <p>We begin by understanding your business goals, target audience, and project requirements in detail.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Strategy Development</h3>
+                        <p>Our experts create a comprehensive strategy tailored to your specific needs and market conditions.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Planning & Design</h3>
+                        <p>We develop detailed plans and create engaging designs that align with your brand identity.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Development & Implementation</h3>
+                        <p>Our skilled team builds and implements solutions using the latest technologies and best practices.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Testing & Optimization</h3>
+                        <p>We conduct thorough testing and optimize every element for performance, security, and user experience.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>Launch & Deployment</h3>
+                        <p>Your project goes live with careful monitoring to ensure a smooth and successful deployment.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h3>Support & Growth</h3>
+                        <p>We provide ongoing support, maintenance, and optimization to help your project grow and succeed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+        <div class="why-choose-container">
+            <div class="why-choose-content">
+                <h2>Why Choose <span>NCS Global?</span></h2>
+                <ul class="why-list">
+                    <li>Expert team with 10+ years of industry experience</li>
+                    <li>Proven track record with 500+ successful projects</li>
+                    <li>Cutting-edge technology and best practices</li>
+                    <li>24/7 customer support and maintenance</li>
+                    <li>Transparent communication and reporting</li>
+                    <li>Cost-effective solutions without compromising quality</li>
+                    <li>Dedicated project managers for each client</li>
+                </ul>
+            </div>
+            <div>
+                <svg width="100%" height="400" viewBox="0 0 400 400" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px;">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:white;stop-opacity:0.3"/>
+                            <stop offset="100%" style="stop-color:white;stop-opacity:0"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="200" cy="200" r="150" fill="url(#grad1)" stroke="white" stroke-width="2"/>
+                    <text x="200" y="210" text-anchor="middle" fill="white" font-size="24" font-weight="bold">Why</text>
+                    <text x="200" y="240" text-anchor="middle" fill="white" font-size="24" font-weight="bold">Choose Us</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Company -->
+    <section class="about">
+        <div class="about-container">
+            <h2>About NCS Global</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>NCS Global is a leading IT solutions company dedicated to transforming businesses through innovative technology and strategic consulting. With over a decade of experience, we've helped hundreds of companies achieve their digital transformation goals.</p>
+                    <p>Our mission is to deliver world-class IT solutions that drive business growth, improve operational efficiency, and create lasting value for our clients. We combine technical expertise with business acumen to deliver solutions that truly matter.</p>
+                    <p>Our team of expert developers, designers, and strategists work collaboratively to understand your unique challenges and deliver tailored solutions that exceed expectations.</p>
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <strong>🎯 Mission</strong>
+                        To empower businesses through innovative IT solutions and strategic guidance.
+                    </div>
+                    <div class="highlight-item">
+                        <strong>👁️ Vision</strong>
+                        To be the trusted technology partner for businesses worldwide.
+                    </div>
+                    <div class="highlight-item">
+                        <strong>💡 Values</strong>
+                        Excellence, Innovation, Integrity, and Customer Focus.
+                    </div>
+                    <div class="highlight-item">
+                        <strong>🌍 Global Reach</strong>
+                        Serving clients across 30+ countries with 24/7 support.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Projects -->
+    <section class="portfolio" id="portfolio">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="portfolio-grid">
+            <div class="project-card">
+                <div>
+                    <h3>E-Commerce Platform</h3>
+                    <p class="project-meta">Client: Fashion Retail Co. | 2024</p>
+                    <p>Built a full-stack e-commerce platform with payment integration, inventory management, and analytics dashboard. Increased online sales by 150%.</p>
+                </div>
+                <div>
+                    <span class="project-tag">React</span>
+                    <span class="project-tag">Node.js</span>
+                    <span class="project-tag">MongoDB</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Healthcare Mobile App</h3>
+                    <p class="project-meta">Client: MedCare Solutions | 2024</p>
+                    <p>Native mobile application for patient management and telemedicine. Supports 100K+ daily active users with real-time consultation features.</p>
+                </div>
+                <div>
+                    <span class="project-tag">iOS/Android</span>
+                    <span class="project-tag">HIPAA Compliant</span>
+                    <span class="project-tag">Real-time</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Cloud Migration Project</h3>
+                    <p class="project-meta">Client: Financial Services Ltd. | 2023</p>
+                    <p>Successfully migrated legacy systems to AWS cloud infrastructure with zero downtime. Reduced infrastructure costs by 40%.</p>
+                </div>
+                <div>
+                    <span class="project-tag">AWS</span>
+                    <span class="project-tag">DevOps</span>
+                    <span class="project-tag">Security</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>SaaS Analytics Platform</h3>
+                    <p class="project-meta">Client: Data Analytics Inc. | 2023</p>
+                    <p>Developed a comprehensive SaaS platform for business intelligence. Processes millions of data points with advanced visualization.</p>
+                </div>
+                <div>
+                    <span class="project-tag">Python</span>
+                    <span class="project-tag">Data Science</span>
+                    <span class="project-tag">AI/ML</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Enterprise CRM System</h3>
+                    <p class="project-meta">Client: B2B Solutions | 2023</p>
+                    <p>Custom CRM system with advanced workflow automation. Improved team productivity by 60% and customer retention by 35%.</p>
+                </div>
+                <div>
+                    <span class="project-tag">Vue.js</span>
+                    <span class="project-tag">Automation</span>
+                    <span class="project-tag">Integration</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>IoT Smart City Solution</h3>
+                    <p class="project-meta">Client: Smart Cities Corp. | 2022</p>
+                    <p>IoT platform for smart city management with real-time monitoring and predictive analytics for urban infrastructure.</p>
+                </div>
+                <div>
+                    <span class="project-tag">IoT</span>
+                    <span class="project-tag">Real-time</span>
+                    <span class="project-tag">Analytics</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients -->
+    <section class="clients">
+        <div class="clients-container">
+            <h2>Our Trusted Clients</h2>
+            <div class="clients-grid">
+                <div class="client-item">🏢 Tech Enterprise Solutions</div>
+                <div class="client-item">🏥 Global Healthcare Network</div>
+                <div class="client-item">🛍️ Fashion & Retail Group</div>
+                <div class="client-item">🏦 Financial Services Ltd</div>
+                <div class="client-item">📱 Mobile First Startup</div>
+                <div class="client-item">🎓 Educational Platform</div>
+                <div class="client-item">🏭 Manufacturing Corp</div>
+                <div class="client-item">🌍 International Trade Co</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog" id="blog">
+        <h2 class="section-title">Latest From Our Blog</h2>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <div class="blog-image">📝</div>
+                <div class="blog-content">
+                    <div class="blog-date">April 5, 2026</div>
+                    <h3>The Future of Cloud Computing</h3>
+                    <p>Explore emerging trends in cloud technology and how they'll transform enterprise infrastructure in the coming years.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image">🔒</div>
+                <div class="blog-content">
+                    <div class="blog-date">April 3, 2026</div>
+                    <h3>Cybersecurity Best Practices for 2026</h3>
+                    <p>Essential security measures every business should implement to protect sensitive data and prevent cyber threats.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image">🤖</div>
+                <div class="blog-content">
+                    <div class="blog-date">March 30, 2026</div>
+                    <h3>AI & Machine Learning Integration Guide</h3>
+                    <p>A comprehensive guide to implementing artificial intelligence solutions in your business operations.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info-section">
+                <h2>Get In Touch</h2>
+                <div class="contact-detail">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+1 (555) 123-4567</p>
+                        <p>+1 (555) 234-5678</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>info@ncsglobal.com</p>
+                        <p>support@ncsglobal.com</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4>Address</h4>
+                        <p>123 Tech Street, Silicon Valley</p>
+                        <p>CA 94025, United States</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">⏰</div>
+                    <div>
+                        <h4>Business Hours</h4>
+                        <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                        <p>24/7 Support Available</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>About NCS Global</h4>
+                <p style="color: #ccc; line-height: 1.8;">Leading IT solutions provider delivering innovation and excellence for over a decade.</p>
+                <div class="social-links">
+                    <a href="#">f</a>
+                    <a href="#">in</a>
+                    <a href="#">tw</a>
+                    <a href="#">yt</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">Mobile Apps</a></li>
+                    <li><a href="#">Cloud Solutions</a></li>
+                    <li><a href="#">Cybersecurity</a></li>
+                    <li><a href="#">Data Analytics</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 NCS Global. All rights reserved. | Designed by NCS Global</p>
+        </div>
+    </footer>
+
+    <script>
+        // Drawer Menu Control
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const megaMenuItems = document.querySelectorAll('.mega-menu-item');
+
+        // Toggle drawer menu
+        function toggleDrawer() {
+            mainNav.classList.toggle('active');
+            drawerOverlay.classList.toggle('active');
+            menuToggle.textContent = mainNav.classList.contains('active') ? '✕' : '☰';
+        }
+
+        // Close drawer
+        function closeDrawer() {
+            mainNav.classList.remove('active');
+            drawerOverlay.classList.remove('active');
+            menuToggle.textContent = '☰';
+            megaMenuItems.forEach(item => item.classList.remove('active'));
+        }
+
+        // Menu toggle button click
+        menuToggle.addEventListener('click', toggleDrawer);
+
+        // Overlay click to close
+        drawerOverlay.addEventListener('click', closeDrawer);
+
+        // Mobile Mega Menu Toggle
+        megaMenuItems.forEach(item => {
+            const link = item.querySelector('a');
+            
+            link.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    item.classList.toggle('active');
+                }
+            });
+        });
+
+        // Close drawer when clicking on regular links (not mega menu items)
+        const regularLinks = mainNav.querySelectorAll('li:not(.mega-menu-item) > a');
+        regularLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    closeDrawer();
+                }
+            });
+        });
+
+        // Close drawer when window is resized to desktop
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeDrawer();
+            }
+        });
+
+        // Prevent body scroll when drawer is open
+        function updateBodyScroll() {
+            if (mainNav.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        mainNav.addEventListener('transitionend', updateBodyScroll);
+        menuToggle.addEventListener('click', function() {
+            setTimeout(updateBodyScroll, 50);
+        });
+
+        // Form submission
+        const contactForm = document.querySelector('.contact-form form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you! Your message has been sent. We will get back to you soon.');
+                this.reset();
+            });
+        }
+    </script>
+</body>
+</html>
